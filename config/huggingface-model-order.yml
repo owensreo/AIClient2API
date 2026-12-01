@@ -1,0 +1,27 @@
+# Ordered report-model fallback policy for current and future repository AI consumers.
+# Keep model IDs and labels paired; consumers must try entries in this exact order.
+# max_output_tokens is a ceiling only; models may complete with fewer tokens.
+summary:
+  max_output_tokens: 800
+
+output_policy:
+  format: markdown
+  direct_insert: true
+  prohibit_nested_markdown: true
+  prohibit_markdown_code_fences: true
+  prohibit_preamble: true
+  prohibit_postscript: true
+
+models:
+  - id: cloudflare-gpt-oss-120b
+    label: Cloudflare GPT-OSS 120B
+    model: "@cf/openai/gpt-oss-120b"
+  - id: groq-gpt-oss-120b
+    label: Groq GPT-OSS 120B
+    model: openai/gpt-oss-120b:groq
+  - id: hf-gpt-oss-120b
+    label: Hugging Face GPT-OSS 120B
+    model: openai/gpt-oss-120b:cheapest
+  - id: minimax-m2-5
+    label: MiniMax M2.5
+    model: MiniMaxAI/MiniMax-M2.5:cheapest
